@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Fake Store API</title>
+</head>
+
+<body>
+
+    <h2>Enter Product Number</h2>
+
+    <input type="number" id="productId" placeholder="Enter Product ID">
+
+    <button onclick="getProduct()">Fetch Product</button>
+
+    <br><br>
+
+    <div id="result"></div>
+
+    <br>
+
+    <a href="index.html">
+        <button>Home</button>
+    </a>
+
+    <script>
+        function getProduct() {
+
+            let id = document.getElementById("productId").value;
+
+            fetch(`https://fakestoreapi.com/products/${id}`)
+                .then(response => response.json())
+                .then(product => {
+
+                    document.getElementById("result").innerHTML = `
+                        <h3>${product.title}</h3>
+                        <img src="${product.image}" width="150">
+                        <p>Price: $${product.price}</p>
+                        <p>Category: ${product.category}</p>
+                    `;
+                });
+
+        }
+    </script>
+
+</body>
+
+</html>
+```
